@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Least-privilege capability for Grafik Rupiah offline WebView",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

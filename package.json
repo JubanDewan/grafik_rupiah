@@ -1,0 +1,18 @@
+{
+  "name": "grafik-rupiah",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grafik Rupiah: Flappy Candlestick (Web + Tauri v2 Android APK)",
+  "scripts": {
+    "stage:apk": "node scripts/stage-web.mjs",
+    "tauri": "tauri",
+    "icons": "tauri icon assets/ui/app_icon_512.png",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build --apk --target aarch64",
+    "android:build:aab": "tauri android build --aab --target aarch64"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}

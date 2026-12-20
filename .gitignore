@@ -1,0 +1,26 @@
+# Node & staging build output
+node_modules/
+dist-apk/
+
+# Tauri & Rust build artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/build/
+src-tauri/gen/android/local.properties
+**/.kotlin/
+
+# Android signing secrets & compiled binaries
+*.keystore
+*.jks
+key.properties
+keystore.properties
+release/
+*.apk
+*.aab
+*.idsig
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
