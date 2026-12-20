@@ -9,10 +9,15 @@ Nilai tukar menembus ambang psikologis **Rp18.000 / USD**. Pompa likuiditas, lew
 
 ![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas%202D-FFB300?style=for-the-badge&logo=html5&logoColor=0B0F14)
 ![Vanilla JS](https://img.shields.io/badge/JavaScript-Vanilla%20ES6-00E676?style=for-the-badge&logo=javascript&logoColor=0B0F14)
+![Tauri v2](https://img.shields.io/badge/Tauri%20v2-Rust%20Core-24C8DB?style=for-the-badge&logo=tauri&logoColor=0B0F14)
+![Android APK](https://img.shields.io/badge/Android-APK%20arm64-3DDC84?style=for-the-badge&logo=android&logoColor=0B0F14)
 ![Offline Ready](https://img.shields.io/badge/100%25%20Offline-Zero%20Dependencies-1E293B?style=for-the-badge)
-![Adaptive](https://img.shields.io/badge/Layout-HP%20%26%20Desktop-FF3B30?style=for-the-badge)
 
-<br />
+<p>
+  <a href="https://github.com/JubanDewan/grafik_rupiah/releases/latest">
+    <img src="https://img.shields.io/badge/Download_Android_APK-v1.0.0_(12.34_MB)-FF3B30?style=for-the-badge&logo=android&logoColor=FFFFFF" alt="Download Android APK" />
+  </a>
+</p>
 
 <img src="docs/images/01-menu-desktop.png" alt="Tampilan Menu Utama Grafik Rupiah di Desktop" width="100%" />
 
@@ -22,9 +27,9 @@ Nilai tukar menembus ambang psikologis **Rp18.000 / USD**. Pompa likuiditas, lew
 
 ## Tentang Game
 
-**Grafik Rupiah** adalah game *score-attack* bergaya *Flappy Bird* yang dibangun murni dengan HTML5 Canvas, CSS, dan Vanilla JavaScript tanpa library eksternal. Pemain mengendalikan koin **Rp** dengan jejak grafik harga (*price trail*) yang bergerak menembus formasi candlestick bursa yang semakin volatil seiring naiknya skor.
+**Grafik Rupiah** adalah game *score-attack* bergaya *Flappy Bird* yang dibangun murni dengan HTML5 Canvas, CSS, dan Vanilla JavaScript tanpa library eksternal, serta tersedia sebagai **Native Android APK** ringan berbasis **Tauri v2 (Rust Core + Android System WebView)** dengan paritas visual dan fungsional 100% terhadap versi web.
 
-Seluruh aset visual, sprite, UI terminal, dan 26 efek suara `.wav` (termasuk 3 BGM loop) sudah tersedia lokal sehingga game dapat langsung dimainkan baik melalui server lokal maupun dibuka langsung via `file://`.
+Seluruh aset visual, sprite, UI terminal, dan 26 efek suara `.wav` (termasuk 3 BGM loop) sudah tersedia lokal sehingga game dapat langsung dimainkan secara 100% offline baik di HP Android maupun di browser desktop.
 
 ---
 
@@ -137,7 +142,8 @@ Setiap kelipatan **10 poin**, pasar memicu salah satu fase acak selama **6,5 det
 - **Volatilitas Pasar Dinamis:** Kecepatan gulir bertambah bertahap, celah candlestick menyempit dinamis, dan mulai skor `8` sebagian candlestick berosilasi naik-turun (*oscillating wicks*).
 - **Hitbox Adil & Game Feel:** Kotak tabrakan sedikit lebih kecil dari visual sumbu (*forgiving hitbox*), dilengkapi deteksi *near-miss* (`TIPIS!`), partikel `+Rp`, *hit-stop* 80 ms, *screen shake*, dan jeda pengaman 400 ms sebelum restart.
 - **Sistem Kurs & All-Time High (ATH):** Indikator kurs simulasi bergerak mengikuti performa terbang, anjlok saat terkena likuidasi, dan menyimpan rekor ATH secara lokal di `localStorage`.
-- **26 Aset Audio Lokal:** Mendukung Web Audio API (via HTTP) dengan fallback otomatis `HTMLAudioElement` hemat memori (via `file://`).
+- **26 Aset Audio Lokal:** Mendukung Web Audio API (via HTTP / Android WebView) dengan fallback otomatis `HTMLAudioElement` hemat memori (via `file://`).
+- **Native Android APK (Tauri v2 + Rust):** Ukuran APK hanya `12,34 MB` (`arm64-v8a`), dukungan **16KB page size alignment** untuk Android 15+, Status Bar & Navigation Bar gelap senada tema (`#111827` / `#0B0F14`), dukungan *safe-area* notch/cutout, layar tetap menyala saat bermain, serta tombol Back pintar (`PLAYING` -> jeda, `PAUSED`/`LIQUIDATED` -> menu, double-tap Back untuk keluar).
 - **Aksesibilitas Lengkap:** Mendukung *keyboard-only*, sentuhan, *reduced motion*, kontrol jeda ticker berita, dan narasi menu opsional (Web Speech API).
 
 ---
@@ -147,22 +153,33 @@ Setiap kelipatan **10 poin**, pasar memicu salah satu fase acak selama **6,5 det
 | Aksi | Desktop (Keyboard / Mouse) | HP / Layar Sentuh |
 | :--- | :--- | :--- |
 | **Pompa Likuiditas (Naik)** | `Spasi`, `Panah Atas`, `W`, atau Klik Kiri | Ketuk layar di mana saja |
-| **Jeda / Lanjutkan** | `P` atau `Esc` | Tombol **Jeda** di pojok kanan atas |
+| **Jeda / Lanjutkan** | `P` atau `Esc` | Tombol **Jeda** di pojok kanan atas atau tombol **Back** Android |
 | **Aktif / Matikan Audio** | `M` | Tombol **Audio** di pojok kanan atas |
 | **Mulai Ulang (Saat Liquidated)** | `Spasi`, `Enter`, atau Klik **COBA LAGI** | Ketuk layar atau tombol **COBA LAGI** |
+| **Kembali / Keluar (Android APK)** | - | Tombol **Back** (`PAUSED`/`LIQUIDATED` -> Menu, 2x Back di Menu -> Keluar) |
 
 ---
 
-## Cara Menjalankan
+## Unduh & Instal Android APK
 
-### 1. Langsung Buka di Browser (Tanpa Instalasi)
+File APK rilis terbaru tersedia langsung di halaman **[GitHub Releases](https://github.com/JubanDewan/grafik_rupiah/releases/latest)**:
+
+1. Unduh **`GrafikRupiah-v1.0.0-arm64-signed.apk`** (`12,34 MB`, `arm64-v8a`, Android 7.0+ / API 24, siap Android 15+).
+2. Buka file APK lewat File Manager di HP Android, izinkan *Install unknown apps* jika diminta, lalu ketuk **Instal**.
+3. Mainkan langsung secara 100% offline.
+
+---
+
+## Cara Menjalankan & Build dari Source
+
+### 1. Versi Web: Langsung Buka di Browser (Tanpa Instalasi)
 ```bash
 git clone https://github.com/JubanDewan/grafik_rupiah.git
 cd grafik_rupiah
 ```
 Klik dua kali file `index.html` untuk langsung bermain di browser modern (Chrome, Edge, Firefox, Safari).
 
-### 2. Menjalankan via Local HTTP Server (Direkomendasikan untuk Web Audio API)
+### 2. Versi Web via Local HTTP Server (Direkomendasikan untuk Web Audio API)
 ```bash
 # Menggunakan Python 3
 python -m http.server 8080
@@ -171,7 +188,23 @@ python -m http.server 8080
 # Atau menggunakan Node.js
 npx serve .
 ```
-Lalu buka `http://localhost:8080` di browser, atau aktifkan **GitHub Pages** dari branch `main` pada menu *Settings > Pages* agar game bisa langsung dimainkan online.
+Lalu buka `http://localhost:8080` di browser, atau aktifkan **GitHub Pages** dari branch `main` pada menu *Settings > Pages*.
+
+### 3. Build Android APK / AAB (Tauri v2 + Rust)
+Prasyarat: **Rust** (target `aarch64-linux-android`), **Node.js**, **JDK 21**, serta **Android SDK + NDK** (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`).
+
+```bash
+# Pasang Tauri CLI v2
+npm install
+
+# Build Release APK khusus arm64 (paling ringan, 16KB page-aligned)
+npm run android:build
+
+# Atau build Android App Bundle (AAB) untuk Google Play
+npm run android:build:aab
+```
+
+*(Opsional untuk penandatanganan rilis otomatis: letakkan file keystore dan `key.properties` di `src-tauri/gen/android/`. Keduanya sudah diabaikan di `.gitignore` agar rahasia signing tidak ter-push ke Git.)*
 
 ---
 
@@ -181,6 +214,9 @@ Lalu buka `http://localhost:8080` di browser, atau aktifkan **GitHub Pages** dar
 grafik_rupiah/
 ├── index.html                 # Struktur semantik HUD, kanvas, modal, dan ticker
 ├── README.md                  # Dokumentasi & galeri visual GitHub
+├── package.json               # Script build Tauri v2 & staging web
+├── scripts/
+│   └── stage-web.mjs          # Staging bersih aset runtime web ke dist-apk/
 ├── css/
 │   └── styles.css             # Styling dark trading terminal & breakpoint adaptif
 ├── js/
@@ -191,7 +227,16 @@ grafik_rupiah/
 │   ├── obstacles.js           # Generator candlestick & hitbox adil
 │   ├── physics.js             # Fisika koin Rp, rotasi dinamis, dan price trail
 │   ├── renderer.js            # Renderer Canvas 2D dengan pre-bake cache 1:1
-│   └── game.js                # State machine (MENU, READY, PLAYING, PAUSED, LIQUIDATED)
+│   ├── game.js                # State machine (MENU, READY, PLAYING, PAUSED, LIQUIDATED)
+│   └── tauri-bridge.js        # Bridge non-invasif tombol Back Android (aktif hanya di APK)
+├── src-tauri/
+│   ├── Cargo.toml             # Konfigurasi Rust Core + profil release hemat ukuran
+│   ├── build.rs               # Linker flags 16KB page size alignment (Android 15+)
+│   ├── tauri.conf.json        # Konfigurasi Tauri v2, CSP offline, dan target Android
+│   ├── capabilities/          # Izin least-privilege Tauri v2
+│   ├── src/                   # Entry point Rust mobile & IPC commands (lib.rs, main.rs)
+│   ├── icons/                 # Ikon multi-platform & adaptif Android
+│   └── gen/android/           # Proyek Gradle Android, MainActivity.kt, tema gelap
 ├── docs/
 │   └── images/                # 10 screenshot showcase Desktop, HP Portrait, dan HP Landscape
 └── assets/
